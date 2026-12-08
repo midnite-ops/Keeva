@@ -15,7 +15,7 @@ const AppLayout = () => {
         <SideBar />
         <BottomNav />
 
-        <main className="min-w-0 min-h-0 flex-1 overflow-hidden md:px-6 lg:pl-20 xl:pl-30 lg:pr-8">
+        <main className="min-w-0 min-h-0 flex-1  md:px-6 lg:pl-20 xl:pl-30 lg:pr-8">
           <Outlet />
         </main>
 

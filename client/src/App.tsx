@@ -12,7 +12,7 @@ import AuthLayout from "./layout/AuthLayout.tsx";
 import Login from "./pages/authentication/Login.tsx";
 import Role from "./pages/authentication/Role.tsx";
 import { AuthProvider } from "./context/AuthContext.tsx";
-import Explore from "./pages/app/Explore.tsx";
+
 import CreatePost from "./pages/app/CreatePost.tsx";
 import { CartProvider } from "./context/CartContext.tsx";
 import ProtectedRoute from "./ProtectedRoute.tsx";
@@ -20,6 +20,8 @@ import Notifications from "./pages/app/Notifications.tsx"
 import Account from "./pages/app/Account.tsx";
 import FindUser from "./components/app/account/FindUser.tsx";
 import Cart from "./pages/app/CartFlow.tsx";
+import SearchPage from "./pages/app/Search.tsx";
+import SavedPage from "./pages/app/SavedPage.tsx";
 // import HomePage from "./pages/HomePage.tsx";
 
 const App = () => (
@@ -41,12 +43,13 @@ const App = () => (
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/app/home" element={<AppHome />} />
-              <Route path="/app/explore" element={<Explore />} />
+              <Route path="/app/search" element={<SearchPage />} />
               <Route path="/app/create-post" element={<CreatePost />} />
               <Route path="/app/notifications" element={<Notifications />}/>
               <Route path="/app/user/account/:id" element={<FindUser />}/>
               <Route path="/app/account" element={<Account />}/>
               <Route path="/app/cart" element={<Cart/>}/>
+              <Route path="/app/saved" element={<SavedPage />} />
             </Route>
           </Route>
         </Routes>

@@ -100,9 +100,9 @@ export default function PostCard({ data, currentUser, inCart, addToCart, removeF
     <div className="flex items-center justify-center xl:justify-start md:p-4">
       {/* Card */}
       <div
-        className="bg-white rounded-2xl overflow-hidden"
+        className="bg-white border border-subtitleText/25 rounded-2xl overflow-hidden"
         style={{
-          width: "min(420px, 100%)",
+          width: "100%",
           display: "flex",
           flexDirection: "column",
         }}

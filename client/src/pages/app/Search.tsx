@@ -30,7 +30,7 @@ const categories = [
   "Brands",
 ];
 
-export default function Explore() {
+export default function SearchPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
 
