@@ -21,7 +21,8 @@ const suggestedContent = () => {
     },
   ];
   return (
-    <div className="hidden xl:flex w-80 shrink-0 pt-1 flex-col gap-5">
+    <div className="hidden xl:block w-80 shrink-0 self-start">
+      <div className="sticky top-6 flex flex-col gap-5">
       <section className="bg-bgBlack text-white  p-4 rounded-2xl">
         <div className="h-8 w-8 flex items-center justify-center rounded-xl bg-subtitleText/30">
              <Stars size={20}/>
@@ -69,6 +70,8 @@ const suggestedContent = () => {
       </section>
       
     </div>
+    </div>
+    
   );
 };
 

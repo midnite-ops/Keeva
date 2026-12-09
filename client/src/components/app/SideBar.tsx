@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useLocation} from "react-router-dom";
 import { Link, useNavigate } from "react-router";
 import {
   ShoppingBag,
@@ -14,7 +14,7 @@ import { getStorage } from "../../utils/localStorage/initializeStorage";
 import type { Users } from "../../types/userTypes";
 
 const SideBar = () => {
-  const [activeLink, setActiveLink] = useState(window.location.pathname);
+  const activeLink = useLocation().pathname
   const navigate = useNavigate()
   const users = getStorage<Users>("users");
   const currentUserId = localStorage.getItem("currentUserId");
@@ -51,7 +51,7 @@ const SideBar = () => {
     },
   ];
   return (
-    <section className="hidden  md:flex flex-col border-r border-subtitleText/25 w-fit pb-10 px-3 pt-10 bg-white">
+    <section className="hidden md:flex flex-col border-r border-subtitleText/25 w-fit pb-10 px-3 pt-10 bg-white z-10">
       <ul className="flex flex-col gap-3 font-semibold">
         {sidebarLinks.map((item) =>
           currentUser!.role === "customer" &&
@@ -64,7 +64,6 @@ const SideBar = () => {
                   ? "bg-bgBlack text-background"
                   : "text-subtitleText"
               } cursor-pointer rounded-lg p-2 w-fit`}
-              onClick={() => setActiveLink(item.link)}
             >
               <item.icon size={20} />
             </Link>

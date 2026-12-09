@@ -1,21 +1,24 @@
-import { Outlet } from "react-router-dom"
+import { Outlet, useLocation } from "react-router-dom"
 import Header from "../components/app/Header"
 import SideBar from "../components/app/SideBar"
 import BottomNav from "../components/app/BottomNav"
 
 const AppLayout = () => {
- 
+  const location = useLocation()
+
+  const showHeader = location.pathname === "/app/home"
+
   return (
-    <div className="h-dvh  text-white overflow-hidden ">
+    <div className="h-dvh flex flex-col text-white overflow-hidden">
 
-      <Header />
+      {showHeader && <Header />}
 
-      <div className="flex h-[calc(100vh-79px)]">
+      <div className="flex flex-1 min-h-0">
 
         <SideBar />
         <BottomNav />
 
-        <main className="min-w-0 min-h-0 flex-1  md:px-6 lg:pl-20 xl:pl-30 lg:pr-8">
+        <main className="min-w-0 min-h-0 flex-1 overflow-hidden md:px-6 lg:pl-20 xl:pl-30 lg:pr-8 no-scrollbar z-0">
           <Outlet />
         </main>
 

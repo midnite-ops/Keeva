@@ -1,4 +1,3 @@
-import { useState } from "react";
 import PostCard from "../../components/app/PostCard";
 import { getStorage } from "../../utils/localStorage/initializeStorage";
 import type { Outfits, Products, ProductType } from "../../types/productTypes";
@@ -13,26 +12,17 @@ const AppHome = () => {
 
   const posts: ProductType[] = [...outfits, ...products];
 
-  const feedFilter = ["For You", "Trending", "Following", "New", "Brands"];
-  const [currentFeed, setCurrentFeed] = useState("For You");
   return (
-    <main className=" text-white h-full ">
-      <section className="h-screen flex w-full gap-2 pr-50 overflow-scroll">
-        <div className="relative overflow-hidden h-full flex-1 flex md:block justify-center">
-          <div className="absolute pb-5 w-full top-0 pt-4 ">
-            <ul className="flex gap-4 justify-center xl:justify-start items-center w-full  overflow-x-auto no-scrollbar text-foreground">
-              {feedFilter.map((item) => (
-                <li
-                  className={`${item === currentFeed ? "border-b border-foreground" : ""} text-sm font-bold tracking-wide pb-1 cursor-pointer`}
-                  onClick={() => setCurrentFeed(item)}
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+    <main className="text-white h-full min-h-0 pt-15">
+      <section className="h-full min-h-0 flex w-full gap-6 pt-5 md:pt-10 md:pr-50">
+        {/* Main feed */}
+        <div className="min-w-0 min-h-0 flex-1">
+          {/* Scrollable posts */}
+          <div className="pb-5">
+             <h3 className="text-subtitleText/50 font-sans text-xs tracking-wide uppercase pl-3 md:p-0">Curated for your taste</h3>
           </div>
-
-          <div className="overflow-y-scroll h-full w-full flex gap-10 md:gap-10 flex-col no-scrollbar pb-60 md:pb-40 mt-15 md:mt-10">
+           
+          <div className="h-full min-h-0 w-full flex flex-col gap-10 overflow-y-auto no-scrollbar pb-20 ">
             {posts.map((item) => (
               <PostCard
                 key={item.id}
@@ -45,6 +35,8 @@ const AppHome = () => {
             ))}
           </div>
         </div>
+
+        {/* Right sidebar */}
         <SuggestedContent />
       </section>
     </main>
