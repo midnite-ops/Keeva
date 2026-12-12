@@ -24,6 +24,7 @@ import SearchPage from "./pages/app/Search.tsx";
 import SavedPage from "./pages/app/SavedPage.tsx";
 import SettingsPage from "./pages/app/Settings.tsx";
 import { ProductInteractionProvider } from "./context/ProductInteractionContext.tsx";
+import ExplorePage from "./pages/app/Explore.tsx";
 // import HomePage from "./pages/HomePage.tsx";
 
 const App = () => (
@@ -54,6 +55,7 @@ const App = () => (
                 <Route path="/app/cart" element={<Cart />} />
                 <Route path="/app/saved" element={<SavedPage />} />
                 <Route path="app/settings" element={<SettingsPage />} />
+                <Route path="app/explore" element={<ExplorePage />} />
               </Route>
             </Route>
           </Routes>
