@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Heart,
   Send,
@@ -17,6 +17,9 @@ import type { ProductType } from "../../types/productTypes";
 import { findUser } from "../../utils/user/findUser";
 import type { Users } from "../../types/userTypes";
 import { useNavigate } from "react-router-dom";
+import { useProductInteraction } from "../../context/ProductInteractionContext";
+import { countProductLikes } from "../../utils/localStorage/countProductLikes";
+import { getLikedProducts } from "../../utils/localStorage/likedProducts";
 
 interface OutfitCardProps {
   data: ProductType;
@@ -33,14 +36,19 @@ export default function PostCard({
   addToCart,
   removeFromCart,
 }: OutfitCardProps) {
-  const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [likeCount, setLikeCount] = useState(data.likes);
+  const [likeCount, setLikeCount] = useState(countProductLikes(data.id))
   const [bought, setBought] = useState<boolean>(inCart);
   const [showItems, setShowItems] = useState(false);
   const [editPost, setEditPost] = useState(false);
   const navigate = useNavigate();
+  const {isLiked, toggleLiked} = useProductInteraction()
 
+
+
+  useEffect(() => {
+    setLikeCount(countProductLikes(data.id))
+  }, [getLikedProducts()])
   // Tracks the currently visible image
   const [currentImage, setCurrentImage] = useState(0);
 
@@ -56,10 +64,6 @@ export default function PostCard({
 
   const outfits = data.type === "outfits" ? data : null;
 
-  function handleLike() {
-    setLiked((prev) => !prev);
-    setLikeCount((prev) => (liked ? prev - 1 : prev + 1));
-  }
 
   function edit() {
     setEditPost((prev) => !prev);
@@ -109,12 +113,12 @@ export default function PostCard({
       >
         {/* Header */}
         <div className="px-4 py-3">
-          <div
-            className="flex items-center justify-between"
-            
-          >
+          <div className="flex items-center justify-between">
             <div className=" flex items-center gap-2.5 ">
-              <div className="relative" onClick={() => navigate(`/app/user/account/${user!.id}`)}>
+              <div
+                className="relative"
+                onClick={() => navigate(`/app/user/account/${user!.id}`)}
+              >
                 <div
                   className="absolute rounded-full"
                   style={{
@@ -138,7 +142,10 @@ export default function PostCard({
 
               <div className="cursor-pointer">
                 <div>
-                  <div className="flex items-center gap-1" onClick={() => navigate(`/app/user/account/${user!.id}`)}>
+                  <div
+                    className="flex items-center gap-1"
+                    onClick={() => navigate(`/app/user/account/${user!.id}`)}
+                  >
                     <span className="text-sm font-semibold text-gray-900 leading-none">
                       {user?.name}
                     </span>
@@ -160,11 +167,11 @@ export default function PostCard({
             </div>
 
             <div className="text-subtitleText/50 text-[10px] font-bold flex gap-3 items-center">
-            <button>
-              <p className="text-black">Follow</p>
-            </button>
-              
-              <MoreHorizontal/>
+              <button>
+                <p className="text-black">Follow</p>
+              </button>
+
+              <MoreHorizontal />
             </div>
           </div>
 
@@ -265,7 +272,6 @@ export default function PostCard({
             }}
           />
 
-
           {/* Items pill on image */}
           <button
             onClick={() => {
@@ -329,7 +335,7 @@ export default function PostCard({
           <div className="flex items-center gap-4">
             {/* Like */}
             <button
-              onClick={handleLike}
+              onClick={() => toggleLiked(data.id)}
               className="flex items-center gap-1.5 transition-transform active:scale-90"
               aria-label="Like"
             >
@@ -337,16 +343,13 @@ export default function PostCard({
                 size={24}
                 className="transition-all duration-200"
                 style={{
-                  fill: liked ? "red" : "none",
-                  stroke: liked ? "red" : "#111",
+                  fill: isLiked(data.id) ? "red" : "none",
+                  stroke: isLiked(data.id) ? "red" : "#111",
                   strokeWidth: 1.8,
                 }}
               />
 
-              <span
-                className="text-sm text-black font-medium tabular-nums"
-                
-              >
+              <span className="text-sm text-black font-medium tabular-nums">
                 {`${formatCount(likeCount)}`}
               </span>
             </button>
