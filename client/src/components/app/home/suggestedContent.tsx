@@ -1,5 +1,5 @@
 import { ArrowRightCircle, Stars } from "lucide-react";
-const suggestedContent = () => {
+const SuggestedContent = () => {
   const creators = [
     {
       name: "Mira stifuo",
@@ -75,4 +75,4 @@ const suggestedContent = () => {
   );
 };
 
-export default suggestedContent;
+export default SuggestedContent;

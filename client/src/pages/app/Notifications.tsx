@@ -50,7 +50,7 @@ export default function NotificationsPage({ onViewSaved, onViewCart }: { onViewS
         <div className="flex items-start justify-between gap-5 mb-7">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-3xl sm:text-4xl text-gray-900" style={{ fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}>Notifications</h1>
+              <h1 className="text-3xl font-serif sm:text-4xl text-gray-900" style={{ letterSpacing: "-0.03em" }}>Notifications</h1>
               {unread > 0 && <span className="w-6 h-6 rounded-full bg-gray-950 text-white text-[9px] font-bold flex items-center justify-center">{unread}</span>}
             </div>
             <p className="text-sm text-gray-400 mt-2">What’s happening around your style.</p>
