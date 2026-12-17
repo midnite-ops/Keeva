@@ -18,7 +18,7 @@ const AppHome = () => {
         {/* Main feed */}
         <div className="min-w-0 min-h-0 flex-1">
           {/* Scrollable posts */}
-          <div className="pb-5">
+          <div className="pb-5 md:hidden">
              <h3 className="text-subtitleText/50 font-sans text-xs tracking-wide uppercase pl-3 md:p-0">Curated for your taste</h3>
           </div>
            
