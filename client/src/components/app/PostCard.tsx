@@ -37,18 +37,18 @@ export default function PostCard({
   removeFromCart,
 }: OutfitCardProps) {
   const [saved, setSaved] = useState(false);
-  const [likeCount, setLikeCount] = useState(countProductLikes(data.id))
+  const [likeCount, setLikeCount] = useState(countProductLikes(data.id));
   const [bought, setBought] = useState<boolean>(inCart);
   const [showItems, setShowItems] = useState(false);
   const [editPost, setEditPost] = useState(false);
   const navigate = useNavigate();
-  const {isLiked, toggleLiked} = useProductInteraction()
-
-
+  const { isLiked, toggleLiked } = useProductInteraction();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropDownOptions = ["Edit Post", "Delete Post", "Report Post", "Block User", "Request Collaboration"];
 
   useEffect(() => {
-    setLikeCount(countProductLikes(data.id))
-  }, [getLikedProducts()])
+    setLikeCount(countProductLikes(data.id));
+  }, [getLikedProducts()]);
   // Tracks the currently visible image
   const [currentImage, setCurrentImage] = useState(0);
 
@@ -63,7 +63,6 @@ export default function PostCard({
     currentUser?.role !== "customer" && currentUser?.id === user?.id;
 
   const outfits = data.type === "outfits" ? data : null;
-
 
   function edit() {
     setEditPost((prev) => !prev);
@@ -104,13 +103,14 @@ export default function PostCard({
     <div className="flex items-center justify-center xl:justify-start">
       {/* Card */}
       <div
-        className="bg-white border border-subtitleText/25 rounded-2xl overflow-hidden"
+        className="bg-white border border-subtitleText/25 rounded-2xl overflow-hidden "
         style={{
           width: "100%",
           display: "flex",
           flexDirection: "column",
         }}
       >
+        
         {/* Header */}
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
@@ -170,8 +170,9 @@ export default function PostCard({
               <button>
                 <p className="text-black">Follow</p>
               </button>
-
-              <MoreHorizontal />
+              <button onClick={() => setDropdownOpen((prev) => !prev)}>
+                <MoreHorizontal />
+              </button>
             </div>
           </div>
 
@@ -441,6 +442,17 @@ export default function PostCard({
           </button>
         </div>
       </div>
+      {dropdownOpen && (
+        <div className="absolute right-100 z-100 top-40 bg-gray-100 w-50 rounded-2xl px-3 py-3">
+          <ul className="text-sm flex flex-col gap-2 text-black font-medium w-full">
+            {dropDownOptions.map((option, index) => (
+              <li key={index} className="px-4 py-2 hover:bg-gray-200 cursor-pointer">
+                {option}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
