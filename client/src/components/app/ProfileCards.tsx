@@ -1,7 +1,5 @@
-import { Tag, Heart } from "lucide-react";
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
-import { formatCount } from "../../utils/formatCount";
 import type { Outfits, Products } from "../../types/productTypes";
 import { findUser } from "../../utils/user/findUser";
 

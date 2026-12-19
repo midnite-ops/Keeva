@@ -51,7 +51,7 @@ const SideBar = () => {
     },
   ];
   return (
-    <section className="hidden md:flex flex-col border-r border-subtitleText/25 w-fit pb-10 px-3 pt-10 bg-white z-10">
+    <section className="hidden md:flex flex-col border-r border-subtitleText/25 w-fit pb-10 px-3 pt-10 bg-white z-200 fixed left-0 top-0 h-full">
       <ul className="flex flex-col gap-3 font-semibold">
         {sidebarLinks.map((item) =>
           currentUser!.role === "customer" &&

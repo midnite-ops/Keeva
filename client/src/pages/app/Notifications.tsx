@@ -28,7 +28,14 @@ const initialNotifications: AppNotification[] = [
   { id: "n7", kind: "social", title: "Your collection is getting noticed", copy: "24 people saved looks from your Quiet Luxury collection.", time: "Sun", group: "This week", read: true, action: "View insights" },
 ];
 
-export default function NotificationsPage({ onViewSaved, onViewCart }: { onViewSaved: () => void; onViewCart: () => void }) {
+export default function NotificationsPage() {
+ function onViewSaved(){
+  console.log('onviewsaved')
+ }
+ function onViewCart(){
+  console.log('onviewsaved')
+ }
+ 
   const [tab, setTab] = useState("All");
   const [notifications, setNotifications] = useState(initialNotifications);
   const unread = notifications.filter((item) => !item.read).length;

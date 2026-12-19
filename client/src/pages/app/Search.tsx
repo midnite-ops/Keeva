@@ -113,7 +113,7 @@ export default function SearchPage() {
   );
 
   return (
-    <section className="text-foreground px-1 md:px-5 lg:px-0 lg:pr-50 pt-10 overflow-y-scroll pb-70 md:pb-40 h-screen">
+    <section className="text-foreground px-4 md:px-5 lg:px-0 lg:pr-50 pt-10 overflow-y-scroll pb-70 md:pb-40 h-screen">
       <p className="text-[10px] uppercase tracking-widest mb-2 font-bold grayColor">
         Find Your Point Of View
       </p>
@@ -180,7 +180,7 @@ export default function SearchPage() {
               </div>
             </div>
 
-            <div className="flex-1">
+            <div className="xl:flex-1 block">
               <SuggestedContent />
             </div>
           </section>

@@ -13,14 +13,10 @@ const AppHome = () => {
   const posts: ProductType[] = [...outfits, ...products];
 
   return (
-    <main className="text-white h-full min-h-0 pt-15">
-      <section className="h-full min-h-0 flex w-full gap-6 pt-5 md:pt-10 md:pr-50">
+    <main className="text-white h-full min-h-0">
+      <section className="h-full min-h-0 flex w-full gap-6  md:pt-10 md:pr-50">
         {/* Main feed */}
         <div className="min-w-0 min-h-0 flex-1">
-          {/* Scrollable posts */}
-          <div className="pb-5 md:hidden">
-             <h3 className="text-subtitleText/50 font-sans text-xs tracking-wide uppercase pl-3 md:p-0">Curated for your taste</h3>
-          </div>
            
           <div className="h-full min-h-0 w-full flex flex-col gap-10 overflow-y-auto no-scrollbar pb-20 ">
             {posts.map((item) => (

@@ -1,17 +1,20 @@
-import { Outlet, useLocation } from "react-router-dom"
+import { Outlet, useLocation} from "react-router-dom"
 import Header from "../components/app/Header"
 import SideBar from "../components/app/SideBar"
 import BottomNav from "../components/app/BottomNav"
+import { useViewport } from "../utils/useViewport"
+import { MobileHeader } from "../components/app/MobileHeader"
 
 const AppLayout = () => {
   const location = useLocation()
+  const width = useViewport()
 
   const showHeader = location.pathname === "/app/home"
 
   return (
     <div className="h-dvh flex flex-col text-white overflow-hidden">
 
-      {showHeader && <Header />}
+      {width < 768 ? <MobileHeader /> : (showHeader && <Header />)}
 
       <div className="flex flex-1 min-h-0">
 

@@ -11,6 +11,7 @@ import {
   ChevronUp,
   ChevronLeft,
   ChevronRight,
+  MessageCircle,
 } from "lucide-react";
 import { formatCount } from "../../utils/formatCount";
 import type { ProductType } from "../../types/productTypes";
@@ -353,6 +354,14 @@ export default function PostCard({
               <span className="text-sm text-black font-medium tabular-nums">
                 {`${formatCount(likeCount)}`}
               </span>
+            </button>
+
+            <button>
+              <MessageCircle size={22}
+                style={{
+                  stroke: "#111",
+                  strokeWidth: 1.8,
+                }} />
             </button>
 
             {/* Share */}
