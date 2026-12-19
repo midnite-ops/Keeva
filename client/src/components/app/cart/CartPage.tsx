@@ -2,6 +2,7 @@ import { ArrowRight, RotateCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-r
 import { useState } from "react";
 import CartCard from "./CartCard";
 import type { ProductType } from "../../../types/productTypes";
+import { getStorage } from "../../../utils/localStorage/initializeStorage";
 
 interface CartPageProps {
   cartItems: ProductType[];
@@ -33,6 +34,7 @@ export default function CartPage({
       return n;
     });
   }
+  console.log(getStorage('users'))
 
  
 
@@ -40,8 +42,7 @@ export default function CartPage({
     <div className="w-full h-fit pb-25 md:pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8">
         <h1
-          className="text-2xl font-semibold text-gray-900 mb-2"
-          style={{ fontFamily: "'Playfair Display', serif", letterSpacing: "-0.02em" }}
+          className="text-3xl font-medium text-gray-900 mb-2"
         >
           Your Cart
         </h1>

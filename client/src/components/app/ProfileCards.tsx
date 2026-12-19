@@ -1,8 +1,7 @@
-import { Tag, Heart } from "lucide-react";
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
-import { formatCount } from "../../utils/formatCount";
 import type { Outfits, Products } from "../../types/productTypes";
+import { findUser } from "../../utils/user/findUser";
 
 interface ProfileCardProps {
   id: string;
@@ -18,100 +17,55 @@ interface ProfileCardProps {
 }
 
 interface ProductCardProps {
-  id: string;
-  productImage: string[];
-  profilePic: string;
-  creatorId?: string;
-  brandId?: string;
-  type: "outfit" | "product";
-  likes: number;
-  username?: string;
-  items?: object[];
-  price: number;
+  product: {
+    id: string;
+    images: string[];
+    creatorId?: string;
+    brandId?: string;
+    type: "outfits" | "product";
+    likes: number;
+    username?: string;
+    items?: object[];
+    price?: number;
+  };
 }
 
-export const ProductCard = ({
-  id,
-  productImage,
-  username,
-  profilePic,
-  type,
-  likes,
-  price,
-  items,
-}: ProductCardProps) => {
+export const ProductCard = ({ product }: ProductCardProps) => {
   // const creatorIdNum = creatorId
   return (
-    <div
-      key={id}
-      className="rounded-2xl overflow-hidden group cursor-pointer transition-all duration-200"
-      style={{
-        background: "#fff",
-        border: "2px solid transparent",
-        boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
-      }}
-      onMouseEnter={(e) => (e.currentTarget.style.border = "2px solid #ffffff")}
-      onMouseLeave={(e) =>
-        (e.currentTarget.style.border = "2px solid transparent")
-      }
-    >
-      <div
-        className="relative overflow-hidden bg-stone-100"
-        style={{ height: type === "outfit" ? 420 : 200 }}
-      >
-        <img
-          src={productImage[0]}
-          alt=""
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, rgba(0,0,0,0.5), transparent 60%)",
-          }}
-        />
+    <article className="group">
+  <div className="relative aspect-[4/5] rounded-2xl bg-stone-200 overflow-hidden">
+    <img
+      src={product.images[0]}
+      alt={'image'}
+      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+    />
 
-        {/* Like button */}
-        <div
-          className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all opacity-0 group-hover:opacity-100"
-          style={{
-            background: "rgba(255,255,255,0.9)",
-            backdropFilter: "blur(4px)",
-          }}
-        >
-          <Heart size={14} /> {likes}
-        </div>
+    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
 
-        {/* Price + items */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
-          <div
-            className="flex items-center gap-1.5 text-white text-xs font-semibold px-2.5 py-1 rounded-full"
-            style={{
-              background: "rgba(0,0,0,0.4)",
-              backdropFilter: "blur(6px)",
-            }}
-          >
-            <Tag size={10} /> {items?.length} · ${price}
-          </div>
-          <span className="text-white/60 text-xs tabular-nums">
-            {`${formatCount(likes)}k`} ♥
-          </span>
-        </div>
+    <button className="absolute right-3 top-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center">
+      <Bookmark size={16} strokeWidth={1.5} className="text-black" />
+    </button>
+
+    {product.type === "outfits" && (
+      <div className="absolute inset-x-3 bottom-3 text-white">
+        <p className="text-xs font-semibold">New proportions</p>
+        <p className="text-[9px] text-white/60 mt-1">by {findUser(product.creatorId!)?.name}</p>
       </div>
+    )}
+  </div>
 
-      {/* User row */}
-      <div className="flex items-center gap-2 px-3 py-2.5">
-        <img
-          src={profilePic}
-          alt=""
-          className="w-6 h-6 rounded-full object-cover shrink-0"
-        />
-        <span className="text-xs font-medium text-gray-600 truncate">
-          @{username}
-        </span>
+  {product.type === "product" && (
+    <div className="mt-3 text-black flex justify-between items-end">
+      <div>
+        <p className="text-[9px] text-stone-500">{findUser(product.brandId!)?.name}</p>
+      <p className="text-xs  font-semibold mt-1">Leather</p>
       </div>
+      <p className="text-xs text-black/80 font-bold">${product.price}</p>
+      
     </div>
+  )}
+</article>
   );
 };
 

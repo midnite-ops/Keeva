@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Page } from "../../types/cartTypes";
 import CartPage from "../../components/app/cart/CartPage";
 import { findProduct } from "../../utils/findProduct";
@@ -12,8 +12,16 @@ export default function App() {
   const { cart, removeFromCart } = useCart();
 
   const [cartItems, setCartItems] = useState(
-    cart.map((item) => findProduct(item.id)),
+    cart.map((item) => findProduct(item.id))
   );
+
+  useEffect(() => {
+    setCartItems(() => {
+      return(
+          cart.map((item) => findProduct(item.id))
+      )
+    })
+  }, [cart])
 
   const subtotal = cartItems.reduce((sum, item) => {
     if (item.type === "product")
