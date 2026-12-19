@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Search, Bookmark, ArrowRight, Sparkles } from "lucide-react";
-import { getStorage } from "../../utils/localStorage/initializeStorage";
 
 
 /* ─── Explore Page ─── */
