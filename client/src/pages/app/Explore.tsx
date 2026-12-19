@@ -17,9 +17,7 @@ const exploreLooks = [
 ];
 
 export default function ExplorePage() {
-    const products = getStorage('products')
-    const outfits = getStorage('outfits')
-    const product_outfits = [...products, ...outfits]
+    
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<Set<string>>(new Set());

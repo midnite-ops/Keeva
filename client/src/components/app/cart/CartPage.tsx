@@ -2,6 +2,7 @@ import { ArrowRight, RotateCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-r
 import { useState } from "react";
 import CartCard from "./CartCard";
 import type { ProductType } from "../../../types/productTypes";
+import { getStorage } from "../../../utils/localStorage/initializeStorage";
 
 interface CartPageProps {
   cartItems: ProductType[];
@@ -33,6 +34,7 @@ export default function CartPage({
       return n;
     });
   }
+  console.log(getStorage('users'))
 
  
 

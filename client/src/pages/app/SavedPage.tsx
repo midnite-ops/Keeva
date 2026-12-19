@@ -20,6 +20,7 @@ export default function SavedPage() {
   const [saved, setSaved] = useState(savedLooks);
   const [added, setAdded] = useState<Set<string>>(new Set());
   const visible = filter === "All" ? saved : saved.filter((item) => item.type === filter);
+  setAdded
 
   // function addItem(item: typeof savedLooks[number]) {
   //   onAddToCart({
