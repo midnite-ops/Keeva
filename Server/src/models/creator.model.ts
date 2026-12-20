@@ -19,5 +19,5 @@ const creatorSchema = new mongoose.Schema({
     }]
 }, { timestamps: true });
 
-export const creator = mongoose.model("creators", fashionistSchema);
+export const creator = mongoose.model("creators", creatorSchema);
 

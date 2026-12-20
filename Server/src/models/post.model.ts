@@ -3,10 +3,10 @@ import mongoose from "mongoose";
 
 const postSchema = new mongoose.Schema(
 	{
-		postImage: {
+		postImages: [{
 			type: String,
 			required: true,
-		},
+		}],
 		postDescription: {
 			type: String,
 			required: true,

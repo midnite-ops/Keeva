@@ -13,14 +13,18 @@ const productSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    imageUrl: {
+    images: [{
         type: String,
         required: true
-    },
+    }],
     category: {
         type: String,
         required: true
     },
+    likes: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }],
     merchant: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "merchant",
