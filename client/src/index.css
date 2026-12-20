@@ -44,7 +44,7 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-serif: 'Playfair Display', serif;
     --font-sans: 'Inter', system-ui, sans-serif;
   }
 
@@ -126,6 +126,9 @@
   .section-spacing{
     @apply px-5 md:px-5 lg:px-0 pt-10 pb-70 md:pb-40 h-screen
   }
+  .grayColor{
+    @apply text-gray-400
+  }
   
 }
 
@@ -136,6 +139,7 @@
   .font-sans {
     font-family: var(--font-sans);
   }
+  
 }
 
 @keyframes fade-up {

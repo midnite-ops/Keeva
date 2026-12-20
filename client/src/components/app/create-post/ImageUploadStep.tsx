@@ -44,8 +44,8 @@ export default function ImageUploadStep({ images, onChange, role }: ImageUploadS
     <div className="space-y-5">
       <div>
         <h2
-          className="text-xl sm:text-2xl font-semibold text-black mb-1"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          className="text-xl sm:text-2xl font-medium text-black mb-1"
+          style={{ fontFamily: "'Playfair Display', serif" }}
         >
           {role === 'brand' ? "Product" : 'Outfit'} Images
         </h2>

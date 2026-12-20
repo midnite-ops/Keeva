@@ -177,7 +177,7 @@ export default function AddPost() {
   }
 
   return (
-    <div className="h-screen overflow-y-scroll bg-white section-scrolling pb-35">
+    <div className="h-full overflow-y-scroll bg-white section-scrolling pb-25">
       {/* Sticky top navigation */}
       <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-neutral-100">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
@@ -250,8 +250,8 @@ export default function AddPost() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Heading */}
         <div className="mb-8 sm:mb-10">
-          <p className="text-xs font-medium text-neutral-400 uppercase tracking-widest mb-1">
-            {isBrand ? "Add Product" : "Add Outfit"}
+          <p className="text-[9px] font-bold grayColor  uppercase tracking-widest mb-1 ">
+            Create something worth sharing
           </p>
 
           <h2 className="text-foreground">New Post</h2>

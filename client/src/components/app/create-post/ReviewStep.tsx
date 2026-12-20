@@ -23,8 +23,8 @@ export default function ReviewStep({
     <div className="space-y-6">
       <div>
         <h2
-          className="text-2xl font-semibold text-black mb-1"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          className="text-2xl font-medium text-black mb-1"
+          style={{ fontFamily: "'Playfair Display' serif" }}
         >
           Review & Publish
         </h2>

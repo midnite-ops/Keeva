@@ -32,8 +32,8 @@ export default function InventoryStep({ sizeStock, onChange }: InventoryStepProp
     <div className="space-y-6">
       <div>
         <h2
-          className="text-xl sm:text-2xl font-semibold text-black mb-1"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          className="text-xl sm:text-2xl font-medium text-black mb-1"
+          style={{ fontFamily: "'Playfair Display', serif" }}
         >
           Sizes & Stock
         </h2>

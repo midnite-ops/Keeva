@@ -35,3 +35,5 @@ export interface Customer extends BaseUser{
 }
 
 export type Users = Creator | Brand | Customer
+
+export type UserRole = 'customer' | 'creator' | 'brand'
