@@ -21,6 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { useProductInteraction } from "../../context/ProductInteractionContext";
 import { countProductLikes } from "../../utils/localStorage/countProductLikes";
 import { getLikedProducts } from "../../utils/localStorage/likedProducts";
+import CollaborationProcess from "./CollaborationProcess";
 
 interface OutfitCardProps {
   data: ProductType;
@@ -45,7 +46,16 @@ export default function PostCard({
   const navigate = useNavigate();
   const { isLiked, toggleLiked } = useProductInteraction();
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropDownOptions = ["Edit Post", "Delete Post", "Report Post", "Block User", "Request Collaboration"];
+  const dropDownOptions = [
+    "Edit Post",
+    "Delete Post",
+    "Report Post",
+    "Block User",
+    "Request Collaboration",
+  ];
+  const [requestCollaboration, setRequestCollaboration] = useState(false);
+  const canCollaborate =
+    currentUser.role === "creator" && data.type === "product";
 
   useEffect(() => {
     setLikeCount(countProductLikes(data.id));
@@ -101,7 +111,7 @@ export default function PostCard({
   }
 
   return (
-    <div className="flex items-center justify-center xl:justify-start">
+    <div className="flex relative items-center justify-center xl:justify-start">
       {/* Card */}
       <div
         className="bg-white border border-subtitleText/25 rounded-2xl overflow-hidden "
@@ -111,7 +121,6 @@ export default function PostCard({
           flexDirection: "column",
         }}
       >
-        
         {/* Header */}
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
@@ -357,11 +366,13 @@ export default function PostCard({
             </button>
 
             <button>
-              <MessageCircle size={22}
+              <MessageCircle
+                size={22}
                 style={{
                   stroke: "#111",
                   strokeWidth: 1.8,
-                }} />
+                }}
+              />
             </button>
 
             {/* Share */}
@@ -452,16 +463,32 @@ export default function PostCard({
         </div>
       </div>
       {dropdownOpen && (
-        <div className="absolute right-100 z-100 top-40 bg-gray-100 w-50 rounded-2xl px-3 py-3">
-          <ul className="text-sm flex flex-col gap-2 text-black font-medium w-full">
-            {dropDownOptions.map((option, index) => (
-              <li key={index} className="px-4 py-2 hover:bg-gray-200 cursor-pointer">
-                {option}
-              </li>
-            ))}
+        <div className="absolute right-5 z-100 top-15 bg-gray-100 w-50 rounded-2xl px-3 py-3">
+          <ul className="text-xs flex flex-col gap-2 text-black font-medium w-full">
+            {dropDownOptions
+              .filter(
+                (option) =>
+                  option !== "Request Collaboration" || canCollaborate,
+              )
+              .map((option, index) => (
+                <li
+                  key={index}
+                  onClick={() => {
+                    setDropdownOpen(false);
+                    if (option === "Request Collaboration") {
+                      setRequestCollaboration(true);
+                    }
+                  }}
+                  className="px-4 py-2 hover:bg-gray-200 cursor-pointer rounded-lg"
+                >
+                  {option}
+                </li>
+              ))}
           </ul>
         </div>
       )}
+
+      {requestCollaboration && <CollaborationProcess productId={data.id} closeCollab={setRequestCollaboration}/>}
     </div>
   );
 }

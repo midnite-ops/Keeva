@@ -39,7 +39,7 @@ export default function ExplorePage() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-7 py-8 sm:py-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-2">Discover your next look</p>
+            <p className="gray-subtitle mb-2">Discover your next look</p>
             <h1 className="text-3xl sm:text-4xl text-gray-900" style={{ fontFamily: "'Playfair Display', serif", letterSpacing: "-0.03em" }}>Explore</h1>
           </div>
           <div className="relative w-full md:w-80">

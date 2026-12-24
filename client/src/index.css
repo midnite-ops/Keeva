@@ -129,6 +129,9 @@
   .grayColor{
     @apply text-gray-400
   }
+  .gray-subtitle{
+    @apply text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400
+  }
   
 }
 
