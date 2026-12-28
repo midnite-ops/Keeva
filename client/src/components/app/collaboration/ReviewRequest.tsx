@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { formatDate, formatDateFromString } from "../../../utils/formatDate";
+import { formatDateFromString } from "../../../utils/formatDate";
 
 interface ReviewRequestProps {
   previousStep: () => void;

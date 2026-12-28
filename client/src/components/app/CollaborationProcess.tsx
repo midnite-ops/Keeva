@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "react-day-picker/style.css";
 
-import CollabDetails from './collaboration/CollabDetails';
+import CollabDetails from '@/components/app/collaboration/CollabDetails';
 import ReviewRequest from "./collaboration/ReviewRequest";
 import { getStorage } from "../../utils/localStorage/initializeStorage";
 import type { Products } from "../../types/productTypes";
