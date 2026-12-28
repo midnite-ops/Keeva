@@ -56,7 +56,7 @@ const AuthLayout = () => {
       </div>
 
       {/* Right form panel */}
-      <div className="flex-1 flex items-center justify-center px-8 py-12 overflow-y-auto">
+      <div className="flex-1 flex items-start md:items-center justify-center px-8 py-12 overflow-y-auto">
         <div className="w-full" style={{ maxWidth: 440 }}>
           <Outlet />
         </div>

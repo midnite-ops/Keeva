@@ -11,6 +11,7 @@ export const findProduct = (id: string) => {
     console.log('can"t find product', product, id);
     throw new Error(`Product with id ${id} not found`);
   }
+  
 
   return product;
 };
