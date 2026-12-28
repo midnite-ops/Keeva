@@ -188,3 +188,9 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
