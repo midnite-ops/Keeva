@@ -1,7 +1,7 @@
-import { Camera, ArrowRight, Plus } from "lucide-react";
-import { FormField, inputCls } from "./FormField";
+import { ArrowRight, Plus } from "lucide-react";
 import { useState } from 'react'
 import { type UserRole } from "../../../types/userTypes";
+
 
 
 
@@ -16,28 +16,6 @@ export function SettingsCard({ title, description, children }: { title: string; 
   );
 }
 
-export function ProfileSettings({ role }: { role: UserRole }) {
-  return (
-    <div>
-      <h2 className="text-2xl text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Profile</h2>
-      <p className="text-sm text-gray-400 mb-6">Manage how you appear across drip.</p>
-      <SettingsCard title="Profile details">
-        <div className="flex flex-col sm:flex-row gap-6">
-          <div className="relative w-20 h-20 flex-shrink-0">
-            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=160&h=160&fit=crop&auto=format" alt="Profile" className="w-full h-full rounded-2xl object-cover" />
-            <button className="absolute -right-2 -bottom-2 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center border-2 border-white"><Camera size={13} /></button>
-          </div>
-          <div className="flex-1 grid sm:grid-cols-2 gap-4">
-            <FormField label={role === "brand" ? "Brand name" : "Display name"}><input defaultValue={role === "brand" ? "Aster Studio" : "Sofia Marlowe"} className={inputCls} /></FormField>
-            <FormField label="Username"><input defaultValue={role === "brand" ? "@asterstudio" : "@sofiamarlowe"} className={inputCls} /></FormField>
-            <div className="sm:col-span-2"><FormField label="Bio"><input defaultValue="Quiet luxury, considered forms, and everyday pieces." className={inputCls} /></FormField></div>
-          </div>
-        </div>
-        <div className="flex justify-end mt-5"><button className="px-5 py-2.5 bg-gray-900 text-white rounded-xl text-xs font-semibold">Save changes</button></div>
-      </SettingsCard>
-    </div>
-  );
-}
 
 export function SettingRow({ title, copy, defaultOn = true }: { title: string; copy: string; defaultOn?: boolean }) {
   const [on, setOn] = useState(defaultOn);
@@ -51,24 +29,7 @@ export function SettingRow({ title, copy, defaultOn = true }: { title: string; c
   );
 }
 
-export function NotificationSettings() {
-  return (
-    <div>
-      <h2 className="text-2xl text-gray-900 mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Notifications</h2>
-      <p className="text-sm text-gray-400 mb-6">Choose what you want to hear about.</p>
-      <SettingsCard title="Social activity">
-        <SettingRow title="Likes and comments" copy="When someone engages with your posts." />
-        <SettingRow title="New followers" copy="When someone new follows your profile." />
-        <SettingRow title="Mentions and tags" copy="When you are included in a post or comment." />
-      </SettingsCard>
-      <SettingsCard title="Shopping">
-        <SettingRow title="Order updates" copy="Delivery, return, and refund notifications." />
-        <SettingRow title="Price drops" copy="Discounts on items you have saved." />
-        <SettingRow title="Editorial email" copy="Weekly trends and curated looks." defaultOn={false} />
-      </SettingsCard>
-    </div>
-  );
-}
+
 
 export function PrivacySettings() {
   return (
