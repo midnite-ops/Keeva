@@ -1,14 +1,15 @@
 import { useState } from "react";
 import heroImage from "../../assets/hero-fashion.jpg";
 import { apiRequest } from "../../lib/apiRequest";
-import { ClipLoader } from "react-spinners";
+// import { ClipLoader } from "react-spinners";
 import { Link } from "react-router";
 import HowItWorksCard from "../../components/marketing/HowItWorksCard";
 
 const Waitlist = () => {
-  const [email, setEmail] = useState("");
+  // const [email, setEmail] = useState("");
+  const email = "";
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
 
@@ -20,7 +21,7 @@ const Waitlist = () => {
         alert("Please enter a valid email address.");
         return;
       }
-      setLoading(true);
+      // setLoading(true);
 
       await apiRequest({
         method: "POST",
@@ -36,7 +37,7 @@ const Waitlist = () => {
       );
       console.log("error");
     } finally {
-      setLoading(false);
+      // setLoading(false);
     }
   };
 
@@ -47,9 +48,10 @@ const Waitlist = () => {
         <Link to={'/app/feed'} className="font-serif text-xl tracking-[0.2em] text-foreground uppercase">
           Keeva
         </Link>
-        <Link to={'/auth/signup'} className="text-xs tracking-[0.3em] text-muted-foreground uppercase font-sans" >
+        {/* <Link to={'/auth/signup'} className="text-xs tracking-[0.3em] text-muted-foreground uppercase font-sans" >
           AW 2026
-        </Link>
+        </Link> */}
+        <p className="text-xs tracking-[0.3em] text-muted-foreground uppercase font-sans"> AW 2026</p>
       </nav>
 
       {/* Hero */}
@@ -59,7 +61,7 @@ const Waitlist = () => {
           <img
             src={heroImage}
             alt="Fashion editorial - model in minimalist beige outfit"
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute top-17 inset-0 w-full h-full object-cover object-top"
             width={896}
             height={1344}
           />
@@ -92,26 +94,27 @@ const Waitlist = () => {
                 onSubmit={handleSubmit}
                 className="animate-fade-up animate-delay-600"
               >
-                <div className="flex border border-border">
-                  <input
+                <div className="flex justify-center border border-border">
+                  {/* <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your email address"
                     className="flex-1 px-4 py-3.5 text-sm font-sans bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none "
-                  />
-                  <button
+                  /> */}
+                  {/* <button
                     type="submit"
                     className="px-2 md:px-6 py-3.5 text-[10px] md:text-xs tracking-[0.2em] uppercase font-sans bg-black text-white hover:bg-foreground/90 cursor-pointer transition-colors flex-1"
                     disabled={loading}
                   >
                     {loading ? (
                       <ClipLoader size={15} color="white" />
-                    ) : (
-                      "Get Early Access"
+                    ) : ( 
+                      "Get Started"
                     )}
-                  </button>
+                  </button> */}
+                  <Link to={"/auth/signup"} className="px-2 md:px-6 py-3.5 text-[10px] md:text-xs tracking-[0.2em] uppercase font-sans bg-black text-white hover:bg-foreground/90 cursor-pointer transition-colors w-full text-center">Get Started</Link>
                 </div>
                 <p className="text-[11px] text-muted-foreground mt-3 font-sans">
                   Be first in line. No spam, ever.

@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Plus, Search } from "lucide-react";
+import { Check, ChevronDown, Plus, Search, Settings } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import { useState } from "react";
 
@@ -25,24 +25,31 @@ export function MobileHeader() {
         {showFilter && (
           <div className="absolute z-30 -bottom-35 -right-20 bg-white px-3 py-2 w-25 flex flex-col gap-3 rounded-lg">
             {filter.map((link) => (
-              <div onClick={() => {
-                setActiveFilter(link)
-                setShowFilter(false)}
-            }
+              <div
+                onClick={() => {
+                  setActiveFilter(link);
+                  setShowFilter(false);
+                }}
                 className={`${link === activeFilter ? "flex items-center gap-2" : ""} text-xs font-semibold font-sans`}
               >
                 <p>{link}</p>
-                {activeFilter === link && <Check size={10}/>}
+                {activeFilter === link && <Check size={10} />}
               </div>
             ))}
           </div>
         )}
       </div>
-      <div>
-        <Link to={"/app/search"}>
-          <Search size={20} />
-        </Link>
-      </div>
+      {location === "/app/account" ? (
+        <Link to={'/app/settings'}>
+        <Settings size={20}/></Link>
+        
+      ) : (
+        <div>
+          <Link to={"/app/search"}>
+            <Search size={20} />
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

@@ -1,7 +1,7 @@
 import Navbar from "../../components/marketing/Navbar";
 import HowItWorksCard from "../../components/marketing/HowItWorksCard";
 import OutfitCard from "../../components/marketing/OutfitCard";
-import fashionOutfit from "../assets/fashion.jpg";
+import fashionOutfit from "../../assets/fashion.jpg";
 import { Link } from "react-router";
 import Footer from "../../components/marketing/Footer";
 
