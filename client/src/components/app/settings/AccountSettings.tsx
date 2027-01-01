@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { FormField, inputCls } from "./FormField";
 import { useState } from "react";
-import WalletPage from "./Wallet";
+// import WalletPage from "./Wallet";
 
 interface AccounttSettingsProps {
   role: "creator" | "brand" | "customer";

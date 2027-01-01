@@ -1,14 +1,15 @@
 import { useState } from "react";
 import heroImage from "../../assets/hero-fashion.jpg";
 import { apiRequest } from "../../lib/apiRequest";
-import { ClipLoader } from "react-spinners";
+// import { ClipLoader } from "react-spinners";
 import { Link } from "react-router";
 import HowItWorksCard from "../../components/marketing/HowItWorksCard";
 
 const Waitlist = () => {
-  const [email, setEmail] = useState("");
+  // const [email, setEmail] = useState("");
+  const email = "";
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
 
@@ -20,7 +21,7 @@ const Waitlist = () => {
         alert("Please enter a valid email address.");
         return;
       }
-      setLoading(true);
+      // setLoading(true);
 
       await apiRequest({
         method: "POST",
@@ -36,7 +37,7 @@ const Waitlist = () => {
       );
       console.log("error");
     } finally {
-      setLoading(false);
+      // setLoading(false);
     }
   };
 
@@ -60,7 +61,7 @@ const Waitlist = () => {
           <img
             src={heroImage}
             alt="Fashion editorial - model in minimalist beige outfit"
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute top-17 inset-0 w-full h-full object-cover object-top"
             width={896}
             height={1344}
           />

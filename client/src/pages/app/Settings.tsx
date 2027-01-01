@@ -27,7 +27,7 @@ import {
   PrivacySettings,
 } from "../../components/app/settings/SettingsUi";
 import { NotificationSettings } from "@/components/app/settings/NotificationSettings";
-import { AccountSettings } from "@/components/app/settings/AccontSettings";
+import { AccountSettings } from "@/components/app/settings/AccountSettings";
 import type { UserRole } from "../../types/userTypes";
 
 const settingsNav = [
